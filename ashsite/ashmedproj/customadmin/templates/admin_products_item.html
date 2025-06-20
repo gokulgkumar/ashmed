@@ -1,0 +1,165 @@
+{% extends 'admin_nav.html' %}
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
+            integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AshMed Admin</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+        <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+        <!-- Font Awesome for icons -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+
+    </head>
+    <style>
+
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    border: none;
+    position: relative;
+    margin-bottom: 30px;
+    box-shadow: 0 0.46875rem 2.1875rem rgba(90,97,105,0.1), 0 0.9375rem 1.40625rem rgba(90,97,105,0.1), 0 0.25rem 0.53125rem rgba(90,97,105,0.12), 0 0.125rem 0.1875rem rgba(90,97,105,0.1);
+}
+
+
+.card .card-statistic-3 .card-icon-large .fas, .card .card-statistic-3 .card-icon-large .far, .card .card-statistic-3 .card-icon-large .fab, .card .card-statistic-3 .card-icon-large .fal {
+    font-size: 110px;
+}
+
+.card .card-statistic-3 .card-icon {
+    text-align: center;
+    line-height: 50px;
+    margin-left: 15px;
+    color: #000;
+    position: absolute;
+    right: -5px;
+    top: 20px;
+    opacity: 0.1;
+}
+
+    </style>
+
+<body>
+    {% block content %}
+    <br><br><br>
+
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="page-title nav-color ">All Products</h2>
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}"
+                            class="text-decoration-none text-dark navfont">Dashboard</a></li>
+                    <li class="breadcrumb-item  " aria-current="page"><a href="{% url 'admin_products' %}"
+                            class="text-dark navfont">Products</a></li>
+                    <li class="breadcrumb-item navfont " aria-current="page" ><a href="{% url 'admin_products_view' %}" class="text-dark">View Products</a></li>
+                    <li class="breadcrumb-item active navfont" aria-current="page" style="color: #ad6a2b;"><b>{{cat}}</b></li>
+                </ol>
+            </nav>
+        </div>
+
+        <br>
+
+
+
+        
+       
+
+
+        <h2 class="navfont mt-3" style="color: #ad6a2b;">{{ cat }} </h2>
+
+        <table class="table table-bordered table-hover">
+            <thead class="thead-dark text-center">
+                <tr>
+                    <th scope="col">No:</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Price (€)</th>
+                    <th scope="col">Offer Price (€)</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for i in p %}
+               
+                <tr class="text-center">
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.category }}</td>
+                    <td>{{ i.stock }}</td>
+                    <td>{{ i.price }}</td>
+                    <td>{{ i.newofferprice }}</td>
+                    <td>
+                        
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-danger navfont" data-toggle="modal" data-target="#exampleModalLong">
+                            Delete
+                        </button>
+                        
+                        <!-- Modal -->
+                        <div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle"
+                            aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title navfont" id="exampleModalLongTitle"><img src="{%  static 'images/warning.png'  %}" class="mb-3" height="30px" alt="">Warning</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body navfont">
+                                        Are you sure, you want to delete this item?
+                                    </div>
+                                    <div class="modal-footer">
+        
+                                        <a href="{% url 'delete_product' i.id %}" class=" mx-2 btn btn-danger navfont">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        
+                        <a href="{% url 'edit_product' i.id %}" class="mx-2 btn btn-success navfont">Edit</a>
+
+                        {% if i.inoffer %}
+
+                        <a href="{% url 'removeoffer_product' i.id %}" class="btn btn-secondary mx-2 navfont">Remove offers</a>
+
+                        {% else %}
+
+                        <a href="{% url 'offer_product' i.id %}" class="btn btn-primary mx-2 navfont">Add to offers</a>
+
+                        {% endif %}
+                    </td>
+                </tr>
+    
+                {% endfor %}
+
+
+            </tbody>
+        </table>
+
+        <br>
+     
+
+
+    </div>
+    {% endblock %}
+
+</body>
+
+</html>

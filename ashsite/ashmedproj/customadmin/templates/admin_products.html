@@ -1,0 +1,147 @@
+{% extends 'admin_nav.html' %}
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
+            integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AshMed Admin</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+        <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+        <!-- Font Awesome for icons -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+
+    </head>
+    <style>
+        body {
+
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(173, 106, 43, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ad6a2b;
+        }
+
+        .navfont {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #ad6a2b;
+        }
+
+        .page-title {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-left: 5px solid #ad6a2b;
+            padding-left: 15px;
+        }
+
+        .products-container {
+            padding: 40px 20px;
+
+        }
+
+        .btn-product {
+            background-color: #ad6a2b;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn-product:hover {
+            background-color: #8e5823;
+            color: white;
+        }
+
+        .card-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .product-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+
+<body>
+    {% block content %}
+    <br><br><br>
+
+    <div class="container products-container mt-5 ">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="page-title nav-color navfont">Products Management</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}"
+                            class="text-decoration-none text-dark navfont">Dashboard</a></li>
+                    <li class="breadcrumb-item active navfont" aria-current="page" style="color: #ad6a2b;"><b>Products</b></li>
+                </ol>
+            </nav>
+        </div>
+        <br><br>
+
+        <div class="row g-4">
+            <!-- Add New Product Card -->
+
+            <div class="col-12 col-md-6 mb-5">
+                <div class="product-card p-4 text-center shadow-lg">
+                    <div class="card-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="navfont " style="color: #ad6a2b;"><h3>Add New Product</h3></div>
+                    <p class="card-description mt-2 nav-color navfont">Create and add a new product to your inventory with details, images and
+                        pricing.</p>
+                    <a href="{% url 'add_product' %}" class="btn btn-success text-light navfont">Add Product</a>
+                </div>
+            </div>
+
+            <!-- View All Products Card -->
+            <div class="col-12 col-md-6">
+                <div class="product-card p-4 text-center shadow-lg">
+                    <div class="card-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="navfont" style="color: #ad6a2b;"><h3>View All Products</h3></div>
+                    <p class="card-description mt-2 nav-color navfont">Manage your existing product inventory, edit details, or update stock
+                        levels.</p>
+                        <br>
+                    <a href="{% url 'admin_products_view' %}" class="btn btn-success text-light navfont">View Products</a>
+                </div>
+            </div>
+        </div>
+
+ 
+
+    {% endblock %}
+</body>
+
+</html>

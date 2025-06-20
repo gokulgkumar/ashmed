@@ -1,0 +1,34 @@
+/* FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=Acme&family=Domine:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lilita+One&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+
+
+.navbar-toggler {
+    border-color: #ab621f;
+    /* Change border color */
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280, 0, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+
+.nav-color {
+    color: #7f9134;
+}
+
+.navfont {
+    font-family: "Acme", serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.animated {
+    animation-duration: 2s !important;
+}
+
+.nfont {
+    font-family: "Acme", serif;
+    font-style: normal;
+}
