@@ -21,6 +21,7 @@ from . import views
 urlpatterns = [
      path('',views.homePage,name='homePage'),
      path('productview/<str:name>/',views.productview,name='productview'),
-     path('productsoffers',views.productsoffers,name='productsoffers')
+     path('productsoffers',views.productsoffers,name='productsoffers'),
+     path('privacypolicy',views.privacypolicy,name='privacypolicy'),
 
 ]

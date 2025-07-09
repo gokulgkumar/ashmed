@@ -59,3 +59,12 @@ def productsoffers(request):
     offer=Offer.objects.all()
     p=Products.objects.all()
     return render(request,'productsoffers.html',{'c':contacts,'currentyr':currentyr,'sm':sm,'offer':offer,'p':p})
+
+
+def privacypolicy(request):
+    contacts=ContactDetails.objects.all()
+    currentyr=datetime.now().year
+    sm=SocialMedia.objects.all()
+    offer=Offer.objects.all()
+    p=Products.objects.all()
+    return render(request,'privacypolicy.html',{'c':contacts,'currentyr':currentyr,'sm':sm,'offer':offer,'p':p})
