@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results for "{{ query }}" | AshMed{% endblock %}
+
+{% block head_extra %}
+<style>
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.product-image {
+    height: 180px;
+    object-fit: cover;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 my-5" style="max-width: 1400px;">
+    <div class="text-center nav-color navfont mb-5">
+        {% if query %}
+            <h1>Search Results</h1>
+            <p class="lead">Found {{ result_count }} product{{ result_count|pluralize }} for "<strong>{{ query }}</strong>"</p>
+        {% else %}
+            <h1>Search for Products</h1>
+            <p class="lead">Please enter a search term in the box above.</p>
+        {% endif %}
+    </div>
+
+    {% if query %}
+    <div class="row g-3 g-md-4">
+        {% for product in results %}
+            {% include 'product_card.html' with product=product %}
+        {% empty %}
+            <div class="col-12 text-center">
+                <p class="lead">Sorry, no products matched your search criteria.</p>
+                <p>Try searching for something else, or check out our popular categories below.</p>
+                <div class="mt-4">
+                     <a href="{% url 'productview' name='snacks' %}" class="btn btn-outline-success mx-2 navfont">Snacks</a>
+                     <a href="{% url 'productview' name='cakes' %}" class="btn btn-outline-success mx-2 navfont">Cakes</a>
+                     <a href="{% url 'productview' name='cookies' %}" class="btn btn-outline-success mx-2 navfont">Cookies</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

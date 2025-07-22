@@ -1,0 +1,35 @@
+.cookie-consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 15px;
+    z-index: 1050;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: sans-serif;
+    display: none; 
+}
+
+.cookie-consent-banner p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cookie-consent-banner a {
+    color: #00bcd4;
+    text-decoration: underline;
+}
+
+.cookie-consent-banner button {
+    background-color: #009688;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 20px;
+}

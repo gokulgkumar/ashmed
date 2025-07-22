@@ -1,0 +1,26 @@
+{% load static %}
+<div class="col-6 col-md-4 col-lg-3 mb-4">
+    <div class="card product-card border-0 shadow-sm h-100" data-aos="fade-up">
+        {% if product.productimage %}
+            <img src="{{ product.productimage.url }}" alt="{{ product.name }}" class="card-img-top product-image">
+        {% else %}
+            <img src="{% static 'images/unavailable.jpg' %}" alt="Image not available" class="card-img-top product-image">
+        {% endif %}
+
+        <div class="card-body d-flex flex-column text-center">
+            <h5 class="navfont flex-grow-1" style="color: #ad6a2b;">{{ product.name }}</h5>
+            <div class="mt-auto">
+                {% if product.inoffer and product.newofferprice > 0 %}
+                    <h5 class="nav-color navfont">
+                        <span style="color: #ad6a2b;">Price: </span>
+                        <s class="text-muted">€{{ product.price }}</s>
+                        <span class="text-danger"><b> €{{ product.newofferprice }}</b></span>
+                    </h5>
+                {% else %}
+                    <h5 class="nav-color navfont"><span style="color: #ad6a2b;">Price: </span>€{{ product.price }}</h5>
+                {% endif %}
+                <h6 class="nav-color navfont small"><span style="color: #ad6a2b;">In stock: </span>{{ product.stock|floatformat:0 }} units</h6>
+            </div>
+        </div>
+    </div>
+</div>

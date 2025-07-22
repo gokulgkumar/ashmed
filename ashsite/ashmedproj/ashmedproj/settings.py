@@ -67,6 +67,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "ashmedapp.context_processors.common_context"
             ],
         },
     },
@@ -81,10 +82,10 @@ WSGI_APPLICATION = "ashmedproj.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "ashmed",
-        'USER':'root',
-        'PASSWORD':'root',
-        'HOST':'localhost',
+        "NAME": "mydatabase",
+        'USER':'myuser',
+        'PASSWORD':'mypassword',
+        'HOST':'127.0.0.1',
         'PORT':'3306',
     }
 }

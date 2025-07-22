@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Thank You for Subscribing | AshMed{% endblock %}
+
+{% block content %}
+<div class="container text-center my-5 py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            {% if status == 'subscribed' %}
+                <h1 class="nav-color navfont">Thank You for Subscribing!</h1>
+                <p class="lead">You've been successfully added to our newsletter. Look out for delicious updates in your inbox.</p>
+            {% elif status == 'already_exists' %}
+                <h1 class="nav-color navfont">You Are Already Subscribed!</h1>
+                <p class="lead">Thank you for your continued interest. You're already on our list.</p>
+            {% endif %}
+            <a href="{% url 'homePage' %}" class="btn btn-success navfont mt-4">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

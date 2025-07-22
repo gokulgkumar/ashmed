@@ -1,70 +1,69 @@
 from django.shortcuts import render, redirect
-from .models import ContactDetails,Products,Carousel,SocialMedia, Offer
+from .models import Products, Carousel, Offer, NewsletterSubscriber
 from datetime import datetime
-# Create your views here.
+from django.http import HttpResponse
+from django.db.models import Q # Import Q for complex queries
+from django.contrib import messages
+
 def homePage(request):
-    contacts=ContactDetails.objects.all()
-    print(contacts,'ccc')
-    carousel=Carousel.objects.all()
-    
-    currentyr=datetime.now().year
-    sm=SocialMedia.objects.all()
-    return render(request,'index.html',{'c':contacts,'car':carousel,'currentyr':currentyr,'sm':sm})
+    carousel_image = Carousel.objects.first()
+    return render(request, 'index.html', {'car': carousel_image})
 
-def productview(request,name):
-    if 'cakes'== name:
-        category='Cakes'
-        products=Products.objects.filter(category='cakes')
-        contacts=ContactDetails.objects.all()
-        currentyr=datetime.now().year
-        sm=SocialMedia.objects.all()
-        return render(request,'productsview.html',{'p':products,'c':contacts,'cat':category,'currentyr':currentyr,'sm':sm})
-    elif 'cookies'== name:
-        category='Cookies'
-        products=Products.objects.filter(category='cookies')
-        contacts=ContactDetails.objects.all()
-        currentyr=datetime.now().year
-        sm=SocialMedia.objects.all()
-        return render(request,'productsview.html',{'p':products,'c':contacts,'cat':category,'currentyr':currentyr,'sm':sm})
-    elif 'drinks'== name:
-        category='Drinks'
-        products=Products.objects.filter(category='drinks')
-        contacts=ContactDetails.objects.all()
-        currentyr=datetime.now().year
-        sm=SocialMedia.objects.all()
-        return render(request,'productsview.html',{'p':products,'c':contacts,'cat':category,'currentyr':currentyr,'sm':sm})
-    elif 'others'== name:
-        category='Other Products'
-        products=Products.objects.filter(category='others')
-        contacts=ContactDetails.objects.all()
-        currentyr=datetime.now().year
-        sm=SocialMedia.objects.all()
-        return render(request,'productsview.html',{'p':products,'c':contacts,'cat':category,'currentyr':currentyr,'sm':sm})
-    elif 'snacks'== name:
-        category='Snacks'
-        products=Products.objects.filter(category='snacks')
-        contacts=ContactDetails.objects.all()
-        currentyr=datetime.now().year
-        sm=SocialMedia.objects.all()
-        return render(request,'productsview.html',{'p':products,'c':contacts,'cat':category,'currentyr':currentyr,'sm':sm})
+def productview(request, name):
+    category_map = {
+        'snacks': 'Snacks',
+        'cakes': 'Cakes',
+        'cookies': 'Cookies',
+        'drinks': 'Drinks',
+        'others': 'Other Products'
+    }
     
-    else:
+    if name.lower() not in category_map:
         return redirect('homePage')
+
+    category_title = category_map[name.lower()]
+    products = Products.objects.filter(category__iexact=name)
     
-
+    return render(request, 'productsview.html', {'p': products, 'cat': category_title})
+    
 def productsoffers(request):
-    contacts=ContactDetails.objects.all()
-    currentyr=datetime.now().year
-    sm=SocialMedia.objects.all()
-    offer=Offer.objects.all()
-    p=Products.objects.all()
-    return render(request,'productsoffers.html',{'c':contacts,'currentyr':currentyr,'sm':sm,'offer':offer,'p':p})
-
+    offer_details = Offer.objects.first()
+    products_on_offer = Products.objects.filter(inoffer=True)
+    
+    return render(request, 'productsoffers.html', {'offer': offer_details, 'p': products_on_offer})
 
 def privacypolicy(request):
-    contacts=ContactDetails.objects.all()
-    currentyr=datetime.now().year
-    sm=SocialMedia.objects.all()
-    offer=Offer.objects.all()
-    p=Products.objects.all()
-    return render(request,'privacypolicy.html',{'c':contacts,'currentyr':currentyr,'sm':sm,'offer':offer,'p':p})
+    return render(request, 'privacypolicy.html')
+
+def search_results(request):
+    query = request.GET.get('q', '').strip()
+    if query:
+        results = Products.objects.filter(Q(name__icontains=query))
+    else:
+        results = Products.objects.none() 
+    
+    context = {
+        'query': query,
+        'results': results,
+        'result_count': results.count()
+    }
+    return render(request, 'search_results.html', context)
+    
+def newsletter_signup(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        consent = request.POST.get('consent')
+
+        if not consent:
+            messages.error(request, "You must agree to the privacy policy to subscribe.")
+            return redirect(request.META.get('HTTP_REFERER', 'homePage'))
+
+        if email:
+            subscriber, created = NewsletterSubscriber.objects.get_or_create(email=email)
+            if created:
+                status = 'subscribed'
+            else:
+                status = 'already_exists'
+            return render(request, 'newsletter_thankyou.html', {'status': status})
+
+    return redirect('homePage')

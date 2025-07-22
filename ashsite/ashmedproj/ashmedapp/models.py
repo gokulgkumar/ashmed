@@ -32,4 +32,11 @@ class SocialMedia(models.Model):
     instagram= models.CharField(max_length=300, default=0)
     facebook= models.CharField(max_length=300, blank=True)
     activation = models.IntegerField(default=0, null=False, blank=False)
+
+class NewsletterSubscriber(models.Model):
+    email = models.EmailField(unique=True)
+    consented_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.email
    
