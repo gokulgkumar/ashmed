@@ -82,24 +82,29 @@ WSGI_APPLICATION = "ashmedproj.wsgi.application"
 if 'RDS_DB_NAME' in os.environ:
     DATABASES = {
         'default': {
-            'ENGINE': 'django.db.backends.postgresql',
+            'ENGINE': 'django.db.backends.mysql',
             'NAME': os.environ['RDS_DB_NAME'],
             'USER': os.environ['RDS_USERNAME'],
             'PASSWORD': os.environ['RDS_PASSWORD'],
             'HOST': os.environ['RDS_HOSTNAME'],
             'PORT': os.environ['RDS_PORT'],
+            'OPTIONS': {
+                'ssl': {
+                    'ca': os.path.join(BASE_DIR, 'certs', 'aws-global-bundle.pem')
+                }
+            }
         }
     }
 else: # Keep local MySQL for development
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "NAME": "ashmed",
-            'USER': 'root',
-            'PASSWORD': 'root',
-            'HOST': 'localhost',
-            'PORT': '3306',
-        }
+                "ENGINE": "django.db.backends.mysql",
+                "NAME": "mydatabase",
+                'USER':'myuser',
+                'PASSWORD':'mypassword',
+                'HOST':'127.0.0.1',
+                'PORT':'3306',
+            }
     }
 
 
